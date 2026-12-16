@@ -11,7 +11,7 @@
 <meta property="og:description" content="Walk through our new school in 3D.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kimsindia.com/newschool/">
-<meta property="og:image" content="https://www.kimsindia.com/newschool/pics/share.jpg?v=cdbf538e">
+<meta property="og:image" content="https://www.kimsindia.com/newschool/pics/share.jpg?v=74279db6">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png" type="image/png">
@@ -205,7 +205,28 @@ main{margin:0 env(safe-area-inset-right) env(safe-area-inset-bottom) calc(84px +
 .lk.sm button{min-height:48px;padding:4px 10px;text-align:center}.lk.sm b{font-size:17px}.lk.sm span{display:none}
 #rpic{object-fit:cover}
 .rlk{max-width:420px;margin:6px 0 4px}.rlk .of{margin:0 0 6px}.rlk .lk{margin:0}
+#ld{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;overflow:hidden;background:#faf6ee;color:#2b1d12;display:grid;place-items:center;cursor:default;touch-action:none;-webkit-user-select:none;user-select:none}
+#ld.out{pointer-events:none}#ld.pg{position:fixed;z-index:70;visibility:visible!important}
+#ld .ldp{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(14px);opacity:.26}
+#ld .ldc{position:relative;width:min(400px,72%);min-width:264px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#ld .ldc::before{content:"";position:absolute;left:-70px;right:-70px;top:-50px;bottom:-30px;background:radial-gradient(closest-side,rgba(250,246,238,.92) 45%,rgba(250,246,238,0))}#ld .ldc>*{position:relative}
+#ld .ldl{display:block;width:146px;height:auto;margin-bottom:16px}
+#ld .ldt{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:30px;line-height:1.2;margin:0 0 18px;text-wrap:balance}
+.ldb{position:relative;box-sizing:border-box;width:100%;height:12px;border:1px solid #d69206;border-radius:99px;background:#fffdf8;overflow:hidden}
+.ldf{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:99px;background:#b5121b;transform:translateX(-100%);will-change:transform}
+#ld .lds{position:relative;display:flex;justify-content:space-between;align-items:flex-start;width:100%;margin:9px 0 0;font-size:17px;line-height:1.3;font-weight:700;min-height:2.6em}
+#ld .lda{position:relative;flex:1;height:1.3em;text-align:left;color:#5f4c3b}#ld .lda span{position:absolute;left:0;top:0;right:8px}
+#ld .ldw{flex:none;height:1.3em;overflow:hidden;font-weight:800;font-variant-numeric:tabular-nums}#ld .ldn{display:block;white-space:pre;text-align:right;line-height:1.3;will-change:transform}
+#ldb{position:absolute;left:0;right:0;top:0;z-index:4;height:7px;box-sizing:border-box;background:rgba(250,246,238,.92);border-bottom:1px solid #d69206;overflow:hidden;pointer-events:none}#ldb .ldf{border-radius:0 99px 99px 0}
+#view>canvas.ldsnap{pointer-events:none}
+body.ldw #wk,body.ldw #wk *{visibility:hidden!important}body.wkon.ldw>header,body.wkon.ldw>header *{visibility:visible!important}
+#view.ldon #rbox iframe,#view.ldon>canvas{transition:none}
+#card:empty{min-height:176px}[data-m=school] #card:empty{min-height:350px}
+@media(max-width:899px){#ld .ldl{width:118px;margin-bottom:12px}#ld .ldt{font-size:25px;margin-bottom:14px}#ld .lds{font-size:16px;margin-top:7px}}
+@media(max-height:520px){#ld .ldl{width:96px;margin-bottom:8px}#ld .ldt{font-size:22px;margin-bottom:10px}}
 </style>
+<script>if(/^#(look|map|vastu|tour|school|walk|rooms-)/.test(location.hash))document.documentElement.className='lddir'</script>
+<style>.lddir body:not(.ldup) #page{visibility:hidden}</style>
 </head>
 <body data-m="designs">
 <header>
@@ -224,18 +245,88 @@ main{margin:0 env(safe-area-inset-right) env(safe-area-inset-bottom) calc(84px +
    <button id="comp" data-a="north" aria-label="Compass. Press to turn north to the top" hidden><svg id="needle" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 14l6 13H19z" fill="#b5121b"/><path d="M25 42l6-15H19z" fill="#a9a29c"/><text x="25" y="12" font-size="12.5" font-weight="800" text-anchor="middle" fill="#1d1a1a">N</text></svg></button>
    <div id="ctl" role="group" aria-label="Change the picture" hidden></div>
    <div id="pad" role="group" aria-label="Move the picture" hidden></div>
+  <div id="ld" class="ld" hidden><img class="ldp" alt="" aria-hidden="true" hidden><div class="ldc"><img class="ldl" alt="KIMS"><p class="ldt"></p><div class="ldb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="ldf"></div></div><div class="lds" aria-hidden="true"><span class="lda"></span><span class="ldw"><span class="ldn"></span></span></div></div></div>
   </div>
   <section id="card" aria-live="polite"></section>
  </div>
  <div id="page" tabindex="-1"><div class="in pick"><h2>Pick a design</h2><div class="lk vs" role="group" aria-label="Which version?"><button data-a="ver:1" aria-pressed="true"><b>Version 1</b><span>Gates on two sides</span></button><button data-a="ver:2" aria-pressed="false"><b>Version 2</b><span>All gates face east</span></button></div><div class="gr three"><button class="pc ch" data-a="opt:A"><span class="im"><img src="pics/opt_A_R_s.jpg" srcset="pics/opt_A_R_s.jpg 480w,pics/opt_A_R.jpg 900w" sizes="(max-width:899px) 45vw,33vw" alt="" width="900" height="600"></span><span class="tx"><b>Courtyard</b><span>The most rooms</span><span class="sf">42 rooms, pool hall, auditorium</span><ul><li>42 rooms, up to 910 children</li><li>Pool hall with a ball court on top</li><li>Auditorium with about 300 seats</li><li>12,700 sq ft to play outside</li></ul><i>See this one</i></span></button><button class="pc ch" data-a="opt:B"><span class="im"><img src="pics/opt_B_R_s.jpg" srcset="pics/opt_B_R_s.jpg 480w,pics/opt_B_R.jpg 900w" sizes="(max-width:899px) 45vw,33vw" alt="" width="900" height="600"></span><span class="tx"><b>Big field</b><span>The biggest games ground</span><span class="sf">40 rooms, small pool, auditorium</span><ul><li>40 rooms, up to 910 children</li><li>Small pool to learn swimming</li><li>Auditorium with about 300 seats</li><li>21,700 sq ft to play outside</li></ul><i>See this one</i></span></button><button class="pc ch" data-a="opt:C"><span class="im"><img src="pics/opt_C_R_s.jpg" srcset="pics/opt_C_R_s.jpg 480w,pics/opt_C_R.jpg 900w" sizes="(max-width:899px) 45vw,33vw" alt="" width="900" height="600"></span><span class="tx"><b>Sports hall</b><span>The most sport</span><span class="sf">26 rooms, big sports hall, pool</span><ul><li>26 rooms, about 455 children</li><li>Indoor sports hall and pool hall</li><li>The sports hall is also the auditorium</li><li>12,700 sq ft to play outside</li></ul><i>See this one</i></span></button></div><p class="sm">These are ideas, not final drawings.</p></div></div>
 </main>
+<script>window.LDX=(function(){
+var D=document,W=window,id=function(i){return D.getElementById(i)},now=function(){return W.performance&&performance.now?performance.now():+new Date};
+var calm=!!(W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),EM=1.3;
+function curve(x){return x<=.7?.9*x:1-.37*Math.exp((.7-x)*2.432)}
+function back(f){return f<=.63?f/.9:.7-Math.log((1-f)/.37)/2.432}
+function run(e,k,ms){if(!e||!e.animate)return null;try{return e.animate(k,{duration:ms,fill:'both',easing:'linear'})}catch(_){return null}}
+function Bar(E){
+var a=0,b=0,ms=1,t0=0,flat=1,an=[],wa=[],arm=0,tick=0,parts=[],base=0,top=1,sum=1,X={on:0,t0:0,part:-1};
+if(E.num){var s='';for(var i=0;i<101;i++)s+=i+' %\n';E.num.textContent=s}
+X.now=function(){if(flat)return b;return a+(b-a)*curve((now()-t0)/ms)};
+function stop(l){for(var i=0;i<l.length;i++)try{l[i].cancel()}catch(_){}l.length=0}
+function put(p){if(E.fill)E.fill.style.transform='translateX('+(p*100-100).toFixed(2)+'%)';if(E.num)E.num.style.transform='translateY(-'+(Math.floor(p*100+1e-6)*EM).toFixed(2)+'em)';aria(p)}
+function aria(p){if(E.box)E.box.setAttribute('aria-valuenow',Math.floor(p*100+1e-6))}
+function glide(p,t,exact){var c=X.now(),i,q,x,k,n,T;if(p<c)p=c;a=c;b=p;ms=Math.max(1,t);t0=now();
+if(p-c<.0005||!E.fill.animate){flat=1;stop(an);put(p);return}
+flat=0;var old=an,f=exact?function(x){return Math.min(1,x)}:curve,g=exact?function(y){return y}:back,M=exact?1:5,L=exact?[0,1]:[0,.7,.85,1,1.2,1.45,1.75,2.1,2.6,3.3,4.1,5];an=[];T=ms*M;
+if(exact){var self=t0;setTimeout(function(){if(t0===self){flat=1}},ms+30)}
+k=[];if(calm){for(i=0;i<L.length;i++){q=Math.floor((c+(p-c)*f(L[i]))*20)/20;q=Math.max(c,q);if(i)k.push({transform:'translateX('+(n*100-100).toFixed(2)+'%)',offset:Math.max(0,L[i]/M-1e-6)});k.push({transform:'translateX('+(q*100-100).toFixed(2)+'%)',offset:L[i]/M});n=q}}
+else for(i=0;i<L.length;i++)k.push({transform:'translateX('+((c+(p-c)*f(L[i]))*100-100).toFixed(3)+'%)',offset:L[i]/M});
+x=run(E.fill,k,T);if(x)an.push(x);
+if(E.num){k=[];n=Math.floor(c*100+1e-6);k.push({transform:'translateY(-'+(n*EM).toFixed(2)+'em)',offset:0});
+for(q=n+1;q<=Math.floor(p*100+1e-6);q++){i=(q/100-c)/(p-c);if(!exact&&i>.999)break;i=g(Math.min(1,Math.max(0,i)))/M;if(i>=1)break;k.push({transform:'translateY(-'+((q-1)*EM).toFixed(2)+'em)',offset:Math.max(0,i-1e-6)});k.push({transform:'translateY(-'+(q*EM).toFixed(2)+'em)',offset:i});n=q}
+k.push({transform:'translateY(-'+(n*EM).toFixed(2)+'em)',offset:1});x=run(E.num,k,T);if(x)an.push(x)}
+stop(old)}
+function words(l){var w=E.word;if(!w)return;stop(wa);w.textContent='';for(var i=0;i<l.length;i++){var s=D.createElement('span');s.textContent=l[i][0];w.appendChild(s);var T=6e4,u=l[i][1]/T,v=i+1<l.length?l[i+1][1]/T:2,e=140/T,k=[];
+if(u>0){k.push({opacity:0,offset:0});k.push({opacity:0,offset:u});k.push({opacity:1,offset:Math.min(1,u+e)})}else k.push({opacity:1,offset:0});
+if(v<1){k.push({opacity:1,offset:v});k.push({opacity:0,offset:Math.min(1,v+e)});k.push({opacity:0,offset:1})}else k.push({opacity:1,offset:1});
+var x=run(s,k,T);if(x)wa.push(x);else if(i)s.style.opacity=0}arm=now()}
+function say(p,from){var l=[[p[0],0]],s=p[2]?'Still loading, the connection is slow':'Still loading, one moment';if(p[3]&&!from&&p[1]*.55<3600)l.push([p[3],p[1]*.55]);else if(p[3])l=[[p[3],0]];l.push([s,4000]);words(l)}
+X.open=function(l,o){o=o||{};var c=o.keep&&X.on?X.now():0;if(!X.on||!o.keep){stop(an);flat=1;a=b=0;put(0);X.t0=now()}X.on=1;base=c;top=o.to||1;parts=l;sum=0;for(var i=0;i<l.length;i++)sum+=l[i][1];X.part=-1;clearInterval(tick);tick=setInterval(function(){if(X.on)aria(X.now())},400)};
+var end=function(i){var s=0;for(var k=0;k<=i&&k<parts.length;k++)s+=parts[k][1];return base+(top-base)*(sum?s/sum:1)};
+X.go=function(i,ms){if(!X.on||i<=X.part)return;X.part=i;var p=parts[i];if(ms)p[1]=ms;say(p);glide(end(i),p[1])};
+X.at=function(i,f){if(!X.on||!parts[i])return;if(i>X.part)X.go(i);var s=end(i-1),p=s+(end(i)-s)*Math.min(1,f);if(f>(X.f||0)||i!==X.fi){X.f=f;X.fi=i;if(now()-arm>1200)say(parts[i],1)}if(p>X.now()+.004){var r=Math.max(250,parts[i][1]*(1-f));glide(p,260,1);var self=t0;setTimeout(function(){if(X.on&&t0===self&&X.part===i){var e=end(i);if(e>p+.004)glide(e,r)}},270)}};
+X.full=function(t){if(!X.on)return;glide(1,t||150,1)};
+X.stop=function(){X.on=0;clearInterval(tick);X.part=-1};
+X.clear=function(){X.stop();stop(an);stop(wa);flat=1;a=b=0;put(0)};
+X.word=words;return X}
+
+var L=id('ld');if(!L)return null;
+var q=function(c){return L.querySelector(c)},T=q('.ldt'),P=q('.ldp'),R=q('.ldb'),B=Bar({box:R,fill:q('.ldf'),num:q('.ldn'),word:q('.lda')}),home=L.parentNode,fade=null,done=null,
+X={on:0,out:0,boot:0,t0:0,bar:B,Bar:Bar,el:L,calm:calm};
+var lg=id('logo');if(lg)q('.ldl').src=lg.src;
+var ev=['pointerdown','pointermove','pointerup','mousedown','mousemove','mouseup','touchstart','touchmove','touchend','wheel','dblclick','contextmenu','click'];
+for(var i=0;i<ev.length;i++)L.addEventListener(ev[i],function(e){e.stopPropagation();if(e.cancelable&&/^(wheel|touchmove|contextmenu)$/.test(e.type))e.preventDefault()},{passive:false});
+X.title=function(t){T.textContent=t;R.setAttribute('aria-label',t)};
+X.open=function(o){if(fade){fade.cancel();fade=null;done=null}var k=X.on&&!X.out&&o.keep;X.out=0;if(!k)X.t0=now();X.on=1;X.boot=o.boot?1:0;X.title(o.t);L.className='ld'+(o.page?' pg':'')+(o.cls?' '+o.cls:'');L.style.opacity='';
+if(o.page){var h=D.querySelector('header').getBoundingClientRect(),n=id('nav').getBoundingClientRect(),H=W.innerHeight;L.style.top=(h.height&&h.width>W.innerWidth/2?h.bottom:0)+'px';L.style.bottom=(n.height&&n.top>H/2&&n.width>W.innerWidth/2?H-n.top:0)+'px';L.style.left=(h.height>H/2&&h.width<W.innerWidth/2?h.right:0)+'px'}else L.style.top=L.style.bottom=L.style.left='';
+var w=o.page?D.body:home;if(L.parentNode!==w)w.appendChild(L);if(o.still){if(P.getAttribute('src')!==o.still)P.src=o.still;P.hidden=false}else if(!k){P.hidden=true;P.removeAttribute('src')}
+L.hidden=false;B.open(o.parts,{keep:k,to:o.to})};
+X.go=function(i,ms){B.go(i,ms)};X.at=function(i,f){B.at(i,f)};
+X.end=function(cb){if(!X.on||X.out){cb&&cb();return}X.out=1;X.boot=0;B.full(140);L.classList.add('out');done=cb||null;
+var fin=function(){if(!X.out)return;X.drop();var f=done;done=null;f&&f()};
+var x=L.animate?run(L,[{opacity:1,offset:0},{opacity:1,offset:.25},{opacity:0,offset:1}],470):null;if(x){fade=x;x.onfinish=function(){if(fade===x)fin()}}setTimeout(function(){if(X.out&&(!x||fade===x))fin()},x?900:0)};
+X.drop=function(){X.on=X.out=X.boot=0;L.hidden=true;L.className='ld';B.clear();if(fade){var f=fade;fade=null;f.cancel()}P.hidden=true;P.removeAttribute('src');if(L.parentNode!==home)home.appendChild(L)};
+var NM={"kg":"LKG and UKG","lkgandukg":"LKG and UKG","class":"the classroom","classroom":"the classroom","senior":"the senior classroom","seniorclassroom":"the senior classroom","lib":"the library","library":"the library","sci":"the science lab","sciencelab":"the science lab","chem":"the chemistry lab","chemistrylab":"the chemistry lab","phys":"the physics lab","physicslab":"the physics lab","bio":"the biology lab","biologylab":"the biology lab","comp":"the computer lab","computerlab":"the computer lab","ai":"the AI and robotics lab","aiandroboticslab":"the AI and robotics lab","art":"the art room","artroom":"the art room","music":"the music and dance room","musicanddance":"the music and dance room","dine":"the dining hall","dininghall":"the dining hall","theatre":"the auditorium","auditorium":"the auditorium","pool":"the pool","recep":"the reception","reception":"the reception","office":"the principal's room","principalsroom":"the principal's room","staff":"the staff room","staffroom":"the staff room","corridor":"the verandah","verandah":"the verandah","kitchen":"the kitchen","wc":"the toilets","toilets":"the toilets","poolh":"the pool","hall":"the sports hall","sportshall":"the sports hall","show":"the auditorium"},DN={A:'Courtyard',B:'Big field',C:'Sports hall'};
+X.room=function(k){var s=String(k||'').toLowerCase().replace(/[^a-z]+/g,'');return NM[k]||NM[s]||'the room'};
+function saved(){try{return JSON.parse(localStorage.getItem('newschool')||'{}').o}catch(_){}return''}
+function design(){var m=/[?&]d=([ABC])/.exec(location.search);return DN[m?m[1]:saved()||'B']||DN.B}
+var n=0,ms=0;
+function boot(t,still,page){var c=navigator.connection||{},r=c.downlink||8;ms=Math.max(250,Math.min(9000,(c.rtt||60)*2.2+2400/r+(W.innerWidth<900?700:250)));X.open({t:t,still:still,page:page,boot:1,to:ms>1500?.42:.22,parts:[['Program files',ms,1]]});X.go(0);
+setTimeout(function(){if(X.boot&&!W.APP){X.drop();X.late=1;id('page').hidden=false;id('stage').hidden=true;D.body.setAttribute('data-m','designs');D.body.removeAttribute('data-v')}},20000)}
+X.early=function(k){if(W.APP||X.on||X.late)return;var i=D.querySelector('[data-a="opt:'+k+'"] img');D.body.setAttribute('data-m','school');id('page').hidden=true;id('stage').hidden=false;boot('Opening '+DN[k],i&&i.complete&&i.naturalWidth?i.currentSrc||i.src:'')};
+var h=location.hash.slice(1),A=h.split('-')[0],w={look:1,map:1,vastu:1,tour:1,school:1,walk:1}[A]||A==='rooms'&&h.length>6;
+if(w&&!W.APP){id('page').hidden=true;id('stage').hidden=false;D.body.setAttribute('data-m',{map:'look',vastu:'look',walk:'look'}[A]||A);if(A==='rooms')D.body.setAttribute('data-v','room');
+boot(A==='tour'?'Getting the tour ready':A==='walk'?'Getting the walk ready':A==='rooms'?'Opening '+X.room(h.slice(6)):A==='map'||A==='vastu'?'Getting the map ready':'Opening '+design(),'',A==='walk')}
+D.addEventListener('load',function(e){if(!X.boot||!e.target||e.target.tagName!=='SCRIPT')return;n++;X.at(0,Math.min(.95,[0,.55,.65,.95][n]||.95))},true);
+W.addEventListener('load',function(){if(!W.APP&&X.on){X.drop();id('page').hidden=false;id('stage').hidden=true}});
+return X})();
+document.body.className+=' ldup'</script>
 <div id="sheet" hidden></div>
 <noscript><p style="padding:24px;font-size:20px">Please switch on JavaScript to see the school.</p></noscript>
-<script>window.CFG={"v": "cdbf538e"};
-var EARLY='';document.addEventListener('click',function(e){if(window.APP)return;var b=e.target;while(b&&b.tagName!=='BUTTON')b=b.parentNode;if(!b||!b.getAttribute)return;var g=b.getAttribute('data-a')||'';if(g.indexOf('opt:')===0||g.indexOf('ver:')===0){EARLY+=(EARLY?' ':'')+g;b.style.opacity='.6'}});
+<script>window.CFG={"v": "74279db6"};
+var EARLY='';document.addEventListener('click',function(e){if(window.APP)return;var b=e.target;while(b&&b.tagName!=='BUTTON')b=b.parentNode;if(!b||!b.getAttribute)return;var g=b.getAttribute('data-a')||'';if(g.indexOf('opt:')===0||g.indexOf('ver:')===0){EARLY+=(EARLY?' ':'')+g;b.style.opacity='.6';if(g.indexOf('opt:')===0&&window.LDX)LDX.early(g.slice(4))}});
 window.addEventListener('load',function(){if(window.APP)return;var p=document.getElementById('page');p.innerHTML='<div class="in"><h2>The school did not open</h2><p>Please try again, or use a newer phone or browser.</p><p style="margin-top:14px"><a class="b" href="" style="display:inline-flex;min-height:48px;padding:8px 22px;text-decoration:none">Try again</a></p></div>';document.getElementById('help').style.display='none'})</script>
-<script src="three.min.js?v=cdbf538e"></script>
-<script src="kims_logo.js?v=cdbf538e"></script>
-<script src="app.js?v=cdbf538e"></script>
+<script src="three.min.js?v=74279db6"></script>
+<script src="kims_logo.js?v=74279db6"></script>
+<script src="app.js?v=74279db6"></script>
 </body>
 </html>
