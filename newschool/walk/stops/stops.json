@@ -1,0 +1,73 @@
+{
+ "note": "Fallback stops made from walk/target (16 Dec). The Mac puts the real ones into newschool/walk/stops.",
+ "stops": [
+  {
+   "k": "gate_front",
+   "name": "Main gate from the road",
+   "file": "gate_front.jpg",
+   "cam": [
+    0.12,
+    1.49,
+    118,
+    [
+     96,
+     11,
+     56
+    ]
+   ],
+   "fov": 34,
+   "aspect": 1.7777777777777777
+  },
+  {
+   "k": "gate_side",
+   "name": "Gate and bus from the road",
+   "file": "gate_side.jpg",
+   "cam": [
+    -0.22,
+    1.47,
+    130,
+    [
+     100,
+     11,
+     50
+    ]
+   ],
+   "fov": 34,
+   "aspect": 1.7777777777777777
+  },
+  {
+   "k": "above_road",
+   "name": "Above the east road",
+   "file": "above_road.jpg",
+   "cam": [
+    -0.5,
+    1.28,
+    190,
+    [
+     100,
+     9,
+     40
+    ]
+   ],
+   "fov": 34,
+   "aspect": 1.7777777777777777
+  },
+  {
+   "k": "above_front",
+   "name": "The front from above",
+   "file": "above_front.jpg",
+   "cam": [
+    0.15,
+    1.1,
+    250,
+    [
+     92,
+     8,
+     48
+    ]
+   ],
+   "fov": 34,
+   "aspect": 1.7777777777777777
+  }
+ ]
+}
